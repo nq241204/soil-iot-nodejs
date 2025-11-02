@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu - SmartFarm</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<nav class="navbar">
+  <a href="/" class="nav-item">
+    🏠 <span>Trang chủ</span>
+  </a>
+  <a href="/history.html" class="nav-item">
+    📊 <span>Lịch sử</span>
+  </a>
+  <a href="/settings.html" class="nav-item">
+    ⚙️ <span>Cài đặt</span>
+  </a>
+  <a href="/about.html" class="nav-item">
+    ℹ️ <span>Giới thiệu</span>
+  </a>
+</nav>
+<script>
+  // Làm nổi bật nút trang hiện tại
+  const links = document.querySelectorAll('.nav-item');
+  links.forEach(link => {
+    if (link.href === window.location.href) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+<body>
+  <header>ℹ️ Giới thiệu SmartFarm</header>
+  <div class="container">
+    <p><strong>SmartFarm</strong> là hệ thống IoT giúp người nông dân theo dõi độ ẩm đất theo thời gian thực, tự động cảnh báo và lưu lịch sử.</p>
+    <p>🌱 Tính năng chính:</p>
+    <ul style="text-align:left;">
+      <li>Đọc độ ẩm từ cảm biến IoT (ESP32, DHT11, v.v.)</li>
+      <li>Cảnh báo khi đất khô hoặc quá ẩm</li>
+      <li>Lưu lịch sử và hiển thị biểu đồ</li>
+      <li>Điều chỉnh ngưỡng cây trồng</li>
+    </ul>
+    <p>👨‍💻 Liên hệ: <a href="mailto:support@smartfarm.vn">support@smartfarm.vn</a></p>
+  </div>
+  <footer>
+    <a href="/">🏠 Trang chủ</a> | <a href="/history.html">📊 Lịch sử</a>
+  </footer>
+</body>
+</html>

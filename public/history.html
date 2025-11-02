@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch sử độ ẩm - SmartFarm</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<nav class="navbar">
+  <a href="/" class="nav-item">
+    🏠 <span>Trang chủ</span>
+  </a>
+  <a href="/history.html" class="nav-item">
+    📊 <span>Lịch sử</span>
+  </a>
+  <a href="/settings.html" class="nav-item">
+    ⚙️ <span>Cài đặt</span>
+  </a>
+  <a href="/about.html" class="nav-item">
+    ℹ️ <span>Giới thiệu</span>
+  </a>
+</nav>
+<script>
+  // Làm nổi bật nút trang hiện tại
+  const links = document.querySelectorAll('.nav-item');
+  links.forEach(link => {
+    if (link.href === window.location.href) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+<body>
+  <header>📊 Lịch sử độ ẩm</header>
+  <div class="container">
+    <canvas id="moistureChart"></canvas>
+  </div>
+  <footer>
+    <a href="/">🏠 Trang chủ</a> | <a href="/settings.html">⚙️ Cài đặt</a> | <a href="/about.html">ℹ️ Giới thiệu</a>
+  </footer>
+  <script>
+    fetch('/api/history')
+      .then(res => res.json())
+      .then(data => {
+        const ctx = document.getElementById('moistureChart');
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: data.map(d => d.time),
+            datasets: [{
+              label: 'Độ ẩm (%)',
+              data: data.map(d => d.moisture),
+              borderWidth: 2,
+              tension: 0.3
+            }]
+          }
+        });
+      });
+  </script>
+</body>
+</html>

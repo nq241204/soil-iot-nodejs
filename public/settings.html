@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt ngưỡng cây trồng - SmartFarm</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<nav class="navbar">
+  <a href="/" class="nav-item">
+    🏠 <span>Trang chủ</span>
+  </a>
+  <a href="/history.html" class="nav-item">
+    📊 <span>Lịch sử</span>
+  </a>
+  <a href="/settings.html" class="nav-item">
+    ⚙️ <span>Cài đặt</span>
+  </a>
+  <a href="/about.html" class="nav-item">
+    ℹ️ <span>Giới thiệu</span>
+  </a>
+</nav>
+<script>
+  // Làm nổi bật nút trang hiện tại
+  const links = document.querySelectorAll('.nav-item');
+  links.forEach(link => {
+    if (link.href === window.location.href) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+<body>
+  <header>⚙️ Cài đặt ngưỡng cây trồng</header>
+
+  <div class="container">
+    <form id="form">
+      <label>Chọn cây trồng:</label>
+      <select id="crop">
+        <option value="rau">Rau</option>
+        <option value="hoa">Hoa</option>
+        <option value="cafe">Cà phê</option>
+        <option value="lua">Lúa</option>
+      </select>
+
+      <label>Độ ẩm tối thiểu (%):</label>
+      <input type="number" id="min" value="40" min="0" max="100">
+
+      <label>Độ ẩm tối đa (%):</label>
+      <input type="number" id="max" value="70" min="0" max="100">
+
+      <button type="submit">💾 Lưu cài đặt</button>
+    </form>
+  </div>
+
+  <footer>
+    <a href="/">🏠 Trang chủ</a> | <a href="/history.html">📊 Lịch sử</a>
+  </footer>
+
+  <script>
+    const form = document.getElementById('form');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = {
+        crop: form.crop.value,
+        min: parseInt(form.min.value),
+        max: parseInt(form.max.value)
+      };
+      await fetch('/api/settings', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      alert('Đã lưu cấu hình ngưỡng!');
+    });
+  </script>
+</body>
+</html>
